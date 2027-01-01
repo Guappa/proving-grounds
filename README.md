@@ -60,7 +60,8 @@ their place under the same names. The stun gun's two sounds in `Assets/TestField
 - **Code**: the MIT licence, in `LICENSE`.
 - **Models, textures, signs and the scene**: free to use and change in your own projects, also ones that earn money, and to share as part of a version
   of this project. Not to be sold or put in packs: `LICENSE-ASSETS.md`.
-- **Water and ice**: these belong to [AltPlay](https://github.com/Ladypoly/AltPlay) and are here with its developer's yes. Ask there before using them elsewhere.
+- **Water and ice**: these belong to [AltPlay](https://github.com/Ladypoly/AltPlay) and are here with its developer's yes, also where our own ice and water shaders build on
+  its code. Ask there before using them elsewhere.
 - `CREDITS.md` lists everything made by others.
 
 Found a fault? Open an issue. This project isn't made or endorsed by Altspace or SideQuest.

@@ -1,3 +1,4 @@
+// Made in part from AltPlay's code (https://github.com/Ladypoly/AltPlay) and outside this repository's licences: see CREDITS.md.
 // Where the frost gun's track lies and what shape its ice has at any age, for the ice (FrostIce.shader) and the water that runs off it (FrostWater.shader).
 // Before it: _Thickness, and LAID_FROM and LEAN_OF_NEWEST, the place and lean of the gun that lays the newest ice.
 #ifndef FROST_TRACK

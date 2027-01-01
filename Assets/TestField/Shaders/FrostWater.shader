@@ -1,3 +1,4 @@
+// Made in part from AltPlay's code (https://github.com/Ladypoly/AltPlay) and outside this repository's licences: see CREDITS.md.
 // The water that runs off the frost gun's melting ice: drops off each icicle and off the slab's edge between them, a ring and a splash where one lands and a wet spot that dries.
 // All of it follows from how old the ice is, so every copy sees the same with nothing sent, and no drop needs a step of its own.
 Shader "TestField/FrostWater"
