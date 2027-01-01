@@ -30,7 +30,7 @@ namespace TestField.Building
         const float BenchClickTall = SeatHeight + 0.04f;
         const int Sides = 96, Sleepers = 44;
         const string Words = "Click a place on the train to sit there. There are 11, and you shrink to a quarter of your size.\nJump to get off: Space on PC, A in VR. You are back at full size at once.";
-        const string Shows = "Set Player Scale, the SDK's node for how big a player is, together with Seats.";
+        const string Shows = "Scene Settings' Player Scale, for how big a player is, together with Seats.";
 
         static readonly Vector3 Spot = new Vector3(25.1f, 0f, 107.12f);
 

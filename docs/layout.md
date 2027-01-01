@@ -144,7 +144,6 @@ The one on the north wall (`BacklitMark.cs`) stands 0.3 m off the wall on eight 
   jump and the app's teleport get off. A seat's pose shrinks with its player, so it is given in full-size metres. A new place goes into `ToyTrain.Cars` and the model together.
 - A bench place has two click boxes: a low one, so a click on the far cushion passes over the near one, and one round its backrest. In the editor the cars' solids stop a click too, so they
   stay no larger than what is drawn.
-- When a rider grows back, the graph holds their walking ball straight until the ball is full size again, or the SDK turns their controls.
 - Keep about 2.5 m free round the track: riders get off 1.1 or 1.7 outside its middle line, spread out so a full train can empty at once, and growing waits where there is no room.
 - `Tools > Test Field > Experiments > Replace Toy Train On Its Track` puts a changed train on the baked track and redraws its board. Run Refresh Latchkey Doorways and
   Refresh Swimming after it, as they ask every seat, then Lay Live Shadows.
@@ -449,7 +448,7 @@ Everything players carry, shoot, ride or spawn works in every area (AGENTS.md). 
 | The cart | Ground on the Floor layer | Its wheels feel for the Floor layer, so ice from the frost gun doesn't make it slip |
 | The toy train | Its circle in 09 | It turns about a fixed middle and has room to grow back all the way round, for all 11 riders |
 | The Latchkey's doorways | Flat, upright walls with level floor at their foot, level floors and ceilings, in any area and under water in the pool's deep end | A slope, a thin deck, a window, a cabinet, a loose thing or a moving floor can't hold one, and a ceiling holds one only between its lamps and trusses |
-| The Resizer | Players on foot, loose things and empty vehicles | A size change needs the walking ball, which is away while its player sits, so a player hit in a seat changes when they get up. The toy train, guns, keys and the games' own pieces keep their size: [resizer.md](resizer.md), Things |
+| The Resizer | Players on foot, loose things and empty vehicles | A seat fits the size its player sat down at, so a player hit in a seat changes when they get up. The toy train, guns, keys and the games' own pieces keep their size: [resizer.md](resizer.md), Things |
 | Things through a doorway | Players on foot only | The SDK carries nobody's crates or balls. For a player in any seat (cart, boat, train, ice sled) it is shut, as the SDK would set them down under the floor; the cart stops at it |
 | Skipping a course through a doorway | Moon Run, Laser Hall and Ghost Maze | Nothing stops a doorway from standing past part of a course: a shortcut, not a fault |
 | Doorways in 16 | White panels only | Which wall takes one is the puzzle. A surface refuses when its collider belongs to a still Rigidbody |
