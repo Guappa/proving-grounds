@@ -1,3 +1,4 @@
+// Made in part from AltPlay's code (https://github.com/Ladypoly/AltPlay) and outside this repository's licences: see CREDITS.md.
 // The frost gun's ice, seen into: hairline cracks near the surface, a paler net deeper in, frost in patches and a rim that catches light.
 // PC bends the picture behind it. Quest has no such picture, so there the view behind shows through unbent and only the layers inside bend.
 // The track is laid from the places in _Ring, which AltPlay's graphs write: where and when in row 0, (lean, metres along, kind) in row 1.

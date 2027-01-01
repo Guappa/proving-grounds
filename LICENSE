@@ -25,5 +25,6 @@ SOFTWARE.
 This licence covers the code: the C# scripts, shaders, page script, tools, script graphs and documents. It does not cover:
 
 - the models, meshes, textures, signs, scene and light, which LICENSE-ASSETS.md covers
-- anything made by others, listed in CREDITS.md, such as everything in Assets/ThirdParty
+- anything made by others, listed in CREDITS.md, such as everything in Assets/ThirdParty and the four
+  shader files in Assets/TestField/Shaders made from AltPlay's code
 - the maker's emblem, the block G in a hexagon

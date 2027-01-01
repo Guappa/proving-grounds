@@ -112,7 +112,8 @@ Releases:
 Sources:
 
 - AltPlay (https://github.com/Ladypoly/AltPlay): its water and the frost gun's ice, in `Assets/ThirdParty/AltPlay`, with its developer's
-  yes. They are outside this repository's licences. `SOURCES.md` there lists every file. Its water solver builds on Swash by Zicore (MIT);
+  yes. They are outside this repository's licences. `SOURCES.md` there lists every file. `FrostTrack.hlsl`, `FrostIce.shader`,
+  `FrostWater.shader` and `InWater.shader` in `Assets/TestField/Shaders` are made from its code and fall under the same terms. Its water solver builds on Swash by Zicore (MIT);
   `LICENSE-Swash.txt` stays beside the files.
 - Glass scratches (ambientCG Plastic006, CC0), in `Assets/TestField/Textures/GlassRelief.png`, used by `WindowGlass.shader`.
 - Roboto Medium (Google, Apache License 2.0), in `Assets/ThirdParty/Roboto`: the typeface of the new signs, boards and

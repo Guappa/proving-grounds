@@ -1,3 +1,4 @@
+// Made in part from AltPlay's code (https://github.com/Ladypoly/AltPlay) and outside this repository's licences: see CREDITS.md.
 // Laid once more over a loose item while it is in the pool (PoolThings.cs): the water's tint for each spot's own depth and the light ripples,
 // so that it looks as deep as the tiles beside it. What is out of the water keeps its look.
 Shader "TestField/InWater"
