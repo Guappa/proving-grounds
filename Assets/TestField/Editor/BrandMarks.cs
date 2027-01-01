@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace TestField.Building
 {
-    // The facility's mark on the building and the vehicles: white on dark, dark slate on white.
+    // The Altspace triangle on the building and the vehicles: white on dark, dark slate on white, never with a name beside it.
     public static class BrandMarks
     {
         const string RootName = "BrandMarks", White = "wallPanel";

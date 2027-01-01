@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace TestField.Building
 {
-    // The facility's mark as flat shapes, read from its own picture: 1 tall, its middle at zero.
+    // The Altspace triangle as flat shapes, read from its own picture so the proportions are the logo's: 1 tall, its middle at zero.
     static class BrandOutline
     {
-        const string Picture = "docs/brand/facility-mark.png";
+        const string Picture = "docs/brand/altspace-triangle-white.png";
         const float Edge = 0.5f, Tolerance = 0.8f;
         const int FewestPoints = 100;
 
@@ -19,7 +19,7 @@ namespace TestField.Building
             var loops = Trace(out var size);
             var low = new Vector2(loops.Min(loop => loop.Min(point => point.x)), loops.Min(loop => loop.Min(point => point.y)));
             var high = new Vector2(loops.Max(loop => loop.Max(point => point.x)), loops.Max(loop => loop.Max(point => point.y)));
-            if (loops.Count != 2) throw new InvalidOperationException($"{Picture} ({size.x} x {size.y}) holds {loops.Count} shapes, not the mark's two. Put the original file back.");
+            if (loops.Count != 2) throw new InvalidOperationException($"{Picture} ({size.x} x {size.y}) holds {loops.Count} shapes, not the triangle's two. Put the original file back.");
             var outlines = loops.Select(loop => CounterClockwise(Simplified(loop).Select(point => (point - (low + high) / 2f) / (high.y - low.y)).ToArray())).ToList();
             return (outlines.SelectMany(Triangulated).ToList(), outlines);
         }

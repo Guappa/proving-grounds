@@ -3,7 +3,7 @@
 Copyright © 2026 Guappa. All rights not given here are reserved.
 
 It covers the models, meshes, textures, signs, scene, baked light and our own sounds in this repository. Not the code (`LICENSE`) and not what others
-made (`CREDITS.md`).
+made (`CREDITS.md`). The Altspace logo belongs to Altspace and is used with their permission.
 
 You may, free of charge:
 

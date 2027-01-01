@@ -3,14 +3,14 @@ using UnityEngine;
 
 namespace TestField.Building
 {
-    // The mark on the building's north wall: a dark sign standing off the wall on brackets, with a strip of light behind it.
+    // The triangle on the building's north wall: a dark sign standing off the wall on brackets, with a strip of light behind it.
     static class BacklitMark
     {
         const float Height = 4.6f, Middle = 7f, Depth = 0.12f, Gap = 0.3f;
-        // The strokes' middle lines in the mark's own size, 1 tall with its middle at zero.
-        static readonly Vector2 LowTop = new Vector2(0f, -0.105f), HighTop = new Vector2(0f, 0.395f), Left = new Vector2(-0.5f, -0.29f), Right = new Vector2(0.5f, -0.29f);
-        internal static readonly (Vector2 From, Vector2 To)[] Strokes = { (LowTop, LowTop + Left), (LowTop, LowTop + Right), (HighTop, HighTop + Left), (HighTop, HighTop + Right) };
-        static readonly float[] Brackets = { 0.2f, 0.8f };
+        // The strokes' middle lines in the logo's own size, 1 tall with its middle at zero.
+        static readonly Vector2 Apex = new Vector2(0f, 0.474f), LegFoot = new Vector2(0.522f, -0.446f), BarEnd = new Vector2(0.29f, -0.4745f);
+        internal static readonly (Vector2 From, Vector2 To)[] Strokes = { (Apex, new Vector2(-LegFoot.x, LegFoot.y)), (Apex, LegFoot), (new Vector2(-BarEnd.x, BarEnd.y), BarEnd) };
+        static readonly float[] LegBrackets = { 0.1f, 0.5f, 0.92f }, BarBrackets = { 0.15f, 0.85f };
 
         const float TubeRadius = 0.022f, CollarRadius = 0.036f, CollarDepth = 0.03f, PlateSize = 0.17f, PlateDepth = 0.014f, BoltRadius = 0.011f, BoltDepth = 0.01f, BoltFromEdge = 0.028f;
         // The sign shades the wall from the blue sky, so a lamp only as strong as what it hides reads as a dim yellow stain.
@@ -64,7 +64,7 @@ namespace TestField.Building
             return draft;
         }
 
-        static Vector2[] BracketSpots() => Strokes.SelectMany(stroke => Brackets.Select(along => Vector2.Lerp(stroke.From, stroke.To, along))).ToArray();
+        static Vector2[] BracketSpots() => Strokes.SelectMany(stroke => (stroke.From == Apex ? LegBrackets : BarBrackets).Select(along => Vector2.Lerp(stroke.From, stroke.To, along))).ToArray();
 
         // A bolted plate on the wall, a tube out to the sign and a collar where they meet.
         static void Bracket(MeshDraft draft, Vector2 spot, Rect paint)

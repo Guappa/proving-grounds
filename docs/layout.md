@@ -71,7 +71,7 @@ land stays above that. The kit's keep-players-in-bounds guards are left out on p
   Bakery takes light colours in linear space. The speaker's floor and the wall round the screen are the brightest, and the
   rings dim toward the entrance and side walls they hang close to. Glow lights stand no further apart than from their wall and end
   before the next wall, and the lamps on the screen wall keep 3 m from the side walls, or they show as dots and spots.
-- The paint is paler and less yellow than the wood looks: the warm light adds the rest. The mark over the screen shines by
+- The paint is paler and less yellow than the wood looks: the warm light adds the rest. The triangle over the screen shines by
   itself, with small baked lights before it for its glow on the walnut.
 - Every step in the aisles carries a line of light on its riser and one on its tread, for who climbs and who comes down.
 - Walls and ceiling are single faces. `StopDaylight` keeps solid pieces behind their outer edges, or daylight bakes into the rims.
@@ -102,13 +102,13 @@ land stays above that. The kit's keep-players-in-bounds guards are left out on p
 - The player has no setting for "only the host". The host picks it on that panel, behind the menu button.
 - The speaker's low screen before the front row shows the same picture because its object's name starts with `Fire-V-Player`.
 
-## The mark
+## The logo
 
-`BrandMarks.cs` reads the facility's own mark, two chevrons, from `docs/brand/facility-mark.png` and puts it on the north wall, on a panel in the
+`BrandMarks.cs` reads the triangle from `docs/brand/altspace-triangle-white.png` and puts it on the north wall, on a panel in the
 arrival hall, small and shining over the lecture theatre's screen, and on the boat and cart, whose marks are pieces of their own under
-`Look` so `tools/craft` stays free of it.
+`Look` so `tools/craft` stays free of the logo.
 
-The one on the north wall (`BacklitMark.cs`) stands 0.3 m off the wall on brackets, lit from behind when it is built and baked again (`Build Brand Marks`; delete the old ones first). As it stands here it has no lamps yet:
+The one on the north wall (`BacklitMark.cs`) stands 0.3 m off the wall on eight bolted brackets, lit from behind:
 
 - 64 small baked lights follow the strokes' middle lines, 5 cm behind the sign, white and soft: a calm halo that follows the outline. Nothing
   live and no glow card. The wall is in the building's own shade all day, so the light shows in daylight.
@@ -192,7 +192,7 @@ The one on the north wall (`BacklitMark.cs`) stands 0.3 m off the wall on bracke
   writes depth: either one hides everything in the water. It reads no camera colour or depth, because the app gives Quest neither.
 - `PoolSurface` mirrors the yard with area 10's reflection picture (`Area10WaterReflection.exr`), wired to its material by the builder, in one read and
   with no probe. The picture holds finished colours, so it never goes through AltPlay's `Tone`. Land and sky stand still in it; towards the building the
-  look is led to the place on its wall, or the boards and the mark would mirror in the wrong spot. `YARD_EYE` in the shader is where the picture was
+  look is led to the place on its wall, or the boards and the logo would mirror in the wrong spot. `YARD_EYE` in the shader is where the picture was
   taken: move it with area 10's reflection probe. It blurs with distance, or it sparkles at flat angles. From under water the window still shows the worked-out sky.
 - The light lines on the tiles are one pattern above and under water, down to eyes just over the surface: a swimmer's float 15 to 20 cm over it, below
   the deck. `Light lines seen from above` on `PoolLiningLook` sets them for eyes in the air. Near by, at 1 they have nine tenths of their contrast under water, at 0.5
