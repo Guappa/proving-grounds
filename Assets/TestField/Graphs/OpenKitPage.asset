@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e66c6366d904e98bc83428217d4fd7, type: 3}
+  m_Name: OpenKitPage
+  m_EditorClassIdentifier: Unity.VisualScripting.Flow::Unity.VisualScripting.ScriptGraphAsset
+  _data:
+    _json: '{"graph":{"variables":{"Kind":"Flow","collection":{"$content":[],"$version":"A"},"$version":"A"},"controlInputDefinitions":[],"controlOutputDefinitions":[],"valueInputDefinitions":[],"valueOutputDefinitions":[],"title":null,"summary":null,"pan":{"x":0.0,"y":0.0},"zoom":1.0,"elements":[{"defaultValues":{"Url":{"$content":"https://github.com/Guappa/AltspaceVR-Kit","$type":"System.String"}},"position":{"x":0.0,"y":0.0},"guid":"a8a4483c-2fd4-587f-fceb-f57e7175e2b7","$version":"A","$type":"BS.VisualScripting.MenuOpenUrl","$id":"9"},{"coroutine":false,"defaultValues":{"banterPlayerEvents":null},"position":{"x":0.0,"y":0.0},"guid":"0aeac1e5-82a9-f9a8-ab4f-f70834460ac0","$version":"A","$type":"BS.VisualScripting.OnClick","$id":"11"},{"sourceUnit":{"$ref":"11"},"sourceKey":"trigger","destinationUnit":{"$ref":"9"},"destinationKey":"","guid":"777d6b8a-a267-4275-268a-8810a2399520","$type":"Unity.VisualScripting.ControlConnection"}],"$version":"A"}}'
+    _objectReferences: []

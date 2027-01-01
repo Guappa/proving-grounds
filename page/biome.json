@@ -1,0 +1,4 @@
+{
+  "extends": ["./node_modules/altspacevr-kit/checks/biome-base.jsonc"],
+  "files": { "includes": ["src/**", "*.json", "*.jsonc", "*.mjs", "!package-lock.json"] }
+}

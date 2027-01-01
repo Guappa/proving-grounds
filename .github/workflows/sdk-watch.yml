@@ -1,0 +1,22 @@
+# A world's SDK watch, copied once to its .github/workflows/: the watch itself lives in the kit and follows the tag
+# named here, so move this tag with the page's kit pin. Set `editor` to the world's own Editor scripts folder.
+name: sdk-watch
+
+on:
+  # By hand only: a run on every push would use up a private repo's monthly minutes.
+  workflow_dispatch:
+    inputs:
+      pinned:
+        description: Compare from this SDK version instead of the pinned one (a hand run of the report)
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    uses: Guappa/AltspaceVR-Kit/.github/workflows/sdk-watch.yml@v0.78.0
+    with:
+      editor: Assets/TestField/Editor
+      pinned: ${{ inputs.pinned }}

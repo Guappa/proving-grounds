@@ -1,0 +1,16 @@
+{
+  "size": 2048,
+  "metres": 4,
+  "padding": 8,
+  "strips": [
+    { "name": "slats", "y": 0, "height": 560 },
+    { "name": "oakPanel", "y": 560, "height": 336 },
+    { "name": "walnutPanel", "y": 896, "height": 336 },
+    { "name": "oak", "y": 1232, "height": 304 },
+    { "name": "walnut", "y": 1536, "height": 112 },
+    { "name": "plaster", "y": 1648, "height": 112 },
+    { "name": "ceiling", "y": 1760, "height": 96 },
+    { "name": "sage", "y": 1856, "height": 128 },
+    { "name": "black", "y": 1984, "height": 64 }
+  ]
+}

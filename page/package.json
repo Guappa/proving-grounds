@@ -1,0 +1,28 @@
+{
+  "name": "test-field-page",
+  "version": "0.7.4",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "dupes": "jscpd --config node_modules/altspacevr-kit/checks/jscpd.json --threshold 0.5 src",
+    "check": "npm run lint && npm run typecheck && npm test && node build.mjs --out .check/script.js && node node_modules/altspacevr-kit/checks/check-boot.mjs src --entry src/main.ts --bundle .check/script.js && npm run dupes && node build.mjs --verify"
+  },
+  "dependencies": {
+    "altspacevr-kit": "github:Guappa/AltspaceVR-Kit#v0.78.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "jscpd": "5.4.4",
+    "typescript": "7.1.2"
+  }
+}

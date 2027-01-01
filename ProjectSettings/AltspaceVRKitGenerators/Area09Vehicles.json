@@ -1,0 +1,83 @@
+{
+    "recorded": true,
+    "rootName": "Area09Vehicles",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "Area09Vehicles",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "fcdd8625de5bc31b5207eebc062453ab01437204c3bbd6c8298eee9c6aecb28e"
+        },
+        {
+            "path": "Colliders",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Colliders/Floor 1",
+            "fingerprint": "8c977459f011a17f199a0e9f927bddb61fbfb96232eb17d498aad477a9aa30d9"
+        },
+        {
+            "path": "Colliders/Floor 2",
+            "fingerprint": "99c0cd0fd2166b037dd594b9d9b988eada253b200ce088cdd134c1a0e3b1e831"
+        },
+        {
+            "path": "Colliders/Floor 3",
+            "fingerprint": "d0a2cf280acc5b294c67f33c53ea620c8989a3c4bf983d893a32e61c58dfaa19"
+        },
+        {
+            "path": "Colliders/Floor 4",
+            "fingerprint": "9c37c6df00c685d8e16ea78ead3723dcdffbca06c2b202266e58ef827b77b5c5"
+        },
+        {
+            "path": "Colliders/Floor 9",
+            "fingerprint": "12c598072f614e4732691b7adeae4233ff97309d4c9c5a2d1d921dafe6749aa9"
+        },
+        {
+            "path": "Colliders/Wall 5",
+            "fingerprint": "319e04ac22fdc1fd2ad361c56c2eed02af32efc958b1861d545e55fb56873708"
+        },
+        {
+            "path": "Colliders/Wall 6",
+            "fingerprint": "d8577f448b900097bd80b8b8b441e13faea532c3f5c5f20b1e4d57eb0f3d75e8"
+        },
+        {
+            "path": "Colliders/Wall 7",
+            "fingerprint": "3237652f096e94dabd07b1b57363747ea567b3b37545542f759273f934274ffa"
+        },
+        {
+            "path": "Colliders/Wall 8",
+            "fingerprint": "64b0ee551e080ee370d63e5b5a1c5101e706e3ef71cc266ae4ec81c5fed4aa81"
+        },
+        {
+            "path": "Metal",
+            "fingerprint": "b7374d5f51f378cbe3a0df368297f38a4c04327e98936f4f9de1dd3340521666"
+        },
+        {
+            "path": "NearGround",
+            "fingerprint": "3d316f243f90e0bac2a260db9d54bf19c10af215b9cbbcda06dbc9888d53397c"
+        },
+        {
+            "path": "Probes",
+            "fingerprint": "6c73fead49c901c54e64e50b7f26c3187d607085647f612e4ccaac0bfd0dc1ac"
+        },
+        {
+            "path": "Reflection",
+            "fingerprint": "1180c1493fe514909cdb55260b7beec90008eb128e5d42bfbe6069012639e835"
+        },
+        {
+            "path": "RoughGround",
+            "fingerprint": "ca1d3be30edff909db00f66f0cace7d737868ae95fd992ffcd58a5794a10f9d2"
+        },
+        {
+            "path": "Shell",
+            "fingerprint": "b87fa9ddbe2db6c9a3188aea829d7aec12e3c8b44af8d6f0bd158283a3183eb9"
+        },
+        {
+            "path": "Signs",
+            "fingerprint": "d34609d652822d53bc899b7a8981c960e5062ef75a28d034e1bc15bb2b38cb20"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}

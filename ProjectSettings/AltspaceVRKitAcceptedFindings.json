@@ -1,0 +1,53 @@
+{
+    "accepted": [
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-1034323230-0",
+            "path": "Site/Sky",
+            "reason": "Its shader keeps the dome round the viewer at the far plane, so nobody comes nearer to it or sees it cut."
+        },
+        {
+            "rule": "walkable-colliders",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-1785174003-0",
+            "path": "Area09Vehicles/RoughGround",
+            "reason": "The bumps the carts are tested on, 8 by 16 m in 256 triangles. Boxes would give steps in place of slopes."
+        },
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-759026648-0",
+            "path": "Land/Grass",
+            "reason": "The grass follows the viewer and is drawn only close by; its bounds are oversized on purpose so it is never culled."
+        },
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-177949913-0",
+            "path": "Land/Ground beyond",
+            "reason": "Its two farthest points are 1,435 m apart, under the 1,500 m far plane; the report measures to the corner of its bounds box."
+        },
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-1712864699-0",
+            "path": "Site/Sky",
+            "reason": "The sky dome is drawn round the player's own camera at the far end of the depth range, so the far plane never cuts it."
+        },
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-1066625534-0",
+            "path": "Land/Grass",
+            "reason": "The shader places the grass round the player's own camera; the mesh bounds are only wide so that it is never culled."
+        },
+        {
+            "rule": "far-scenery",
+            "scene": "b5fa2a45d7a868a4b9e88f46273f9ca7",
+            "id": "GlobalObjectId_V1-2-b5fa2a45d7a868a4b9e88f46273f9ca7-1171596638-0",
+            "path": "Land/Ground beyond",
+            "reason": "Only the far corner seen from the opposite corner, 1.9 km off, passes the far plane; from the building and the yard all of it is inside."
+        }
+    ]
+}

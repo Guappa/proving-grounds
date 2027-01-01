@@ -1,0 +1,59 @@
+{
+    "recorded": true,
+    "rootName": "LookSample",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "LookSample",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "c2abdc5d8cd0d8b1c53d1ecb8ce69bc86099420d6f7ed8496444167da8a265c1"
+        },
+        {
+            "path": "Ball4Kg",
+            "fingerprint": "3fd6464ca0eeefbd9791235a47cdb5c2ccb810823055544038c9b8657fc22f8d"
+        },
+        {
+            "path": "Ball4Kg/Body",
+            "fingerprint": "d044df6920124e96d63ed103d1b9e2ed48685112cd2a6a76e07233a1f54f3641"
+        },
+        {
+            "path": "Crate20Kg",
+            "fingerprint": "5c0a30c60ad68f80226f52c3fe736bfd4b52f0b65bb8f16d5b76510591ad3087"
+        },
+        {
+            "path": "Crate20Kg/Body",
+            "fingerprint": "ad05761406ed58b24dfcc8a7ce6a439a3f75fb2e841843305a16822e386187e8"
+        },
+        {
+            "path": "Crate2Kg",
+            "fingerprint": "565b5e31556c79471d1ad4c305bfb497dc45df673c48fd7585e1ae02787a121f"
+        },
+        {
+            "path": "Crate2Kg/Body",
+            "fingerprint": "65a224ac8ba228668d3ee50fc61499ba7e97817e2fb64d12465daadda2983e3c"
+        },
+        {
+            "path": "Mallet5Kg",
+            "fingerprint": "93b537a07f6065c490d6600e62dd6f18a04753e2f094e1e37fb8e5b86151f30d"
+        },
+        {
+            "path": "Mallet5Kg/Body",
+            "fingerprint": "5419181dc0ad5458726e90e40b96f668b6074a94fed537558e83b647eeb25612"
+        },
+        {
+            "path": "Mallet5Kg/Body/Handle",
+            "fingerprint": "8991d0495a4ed3ad5d15b5f6136572fc3d1e4e60b7c6cc262dd2d7d8a986efdf"
+        },
+        {
+            "path": "TestBench",
+            "fingerprint": "837d27c5e02101bd9c343a23ead9c2571ed1c817d2cec106a01c5caefc2982ac"
+        },
+        {
+            "path": "TestBench/Prop 1",
+            "fingerprint": "973001908da5e8ea4132c0c058bd2cb1442df78aff1c79d8a9d5e5e081615625"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}

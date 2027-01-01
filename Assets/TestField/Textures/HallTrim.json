@@ -1,0 +1,16 @@
+{
+  "size": 2048,
+  "metres": 4,
+  "padding": 8,
+  "strips": [
+    { "name": "wallPanel", "y": 0, "height": 344 },
+    { "name": "wallBase", "y": 344, "height": 400 },
+    { "name": "deck", "y": 744, "height": 456 },
+    { "name": "duct", "y": 1200, "height": 256 },
+    { "name": "tray", "y": 1456, "height": 128 },
+    { "name": "steelDark", "y": 1584, "height": 128 },
+    { "name": "steelLight", "y": 1712, "height": 128 },
+    { "name": "amber", "y": 1840, "height": 112 },
+    { "name": "grille", "y": 1952, "height": 96 }
+  ]
+}

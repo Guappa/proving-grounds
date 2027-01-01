@@ -1,0 +1,19 @@
+{
+    "recorded": true,
+    "rootName": "Bounds",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "Bounds",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Guard 1",
+            "fingerprint": "5b81be580a14ceee32393ef7de1550f6290b0ba16c7034d148b35b3fea7af130"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}

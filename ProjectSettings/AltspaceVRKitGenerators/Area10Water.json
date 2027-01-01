@@ -1,0 +1,95 @@
+{
+    "recorded": true,
+    "rootName": "Area10Water",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "Area10Water",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "80975e0e48ccb4e2f5196cfb6b2e8d1e90a957077762879df3bd235c5f04c43b"
+        },
+        {
+            "path": "Colliders",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Colliders/Floor 1",
+            "fingerprint": "e6441dc4d00ec4058319fb0c30f3f0c12a48e83316ae7098d33eef1165a4d7bd"
+        },
+        {
+            "path": "Colliders/Floor 10",
+            "fingerprint": "802d7659b6bba4f8e825eba640416a6b40600cf5f8313802c503e74f64f11b04"
+        },
+        {
+            "path": "Colliders/Floor 13",
+            "fingerprint": "12c598072f614e4732691b7adeae4233ff97309d4c9c5a2d1d921dafe6749aa9"
+        },
+        {
+            "path": "Colliders/Floor 2",
+            "fingerprint": "e46360b8c0668aadbfc055c88721b2b274fa8adba6b2bf672fb69a320889d013"
+        },
+        {
+            "path": "Colliders/Floor 6",
+            "fingerprint": "9e5bb904cd39a53128d23af88305738e7661cd91381d500fdc8ba7677947b439"
+        },
+        {
+            "path": "Colliders/Floor 7",
+            "fingerprint": "0f1220f611cac67cb04f0ed50f694d9ee16b1d1670b894155e331b7e63c40962"
+        },
+        {
+            "path": "Colliders/Floor 8",
+            "fingerprint": "77db197f9ef1fc60f376acf2607730b16f1b0fad4fc52d2d9812feaa89fd43ab"
+        },
+        {
+            "path": "Colliders/Floor 9",
+            "fingerprint": "912d2a166150d2e14597fdb4039c1214defd9327271703828256f91262decd6c"
+        },
+        {
+            "path": "Colliders/Wall 11",
+            "fingerprint": "bcb385c5f86b906b814a9895ff077e813867289e235d416e1998303fbfa78047"
+        },
+        {
+            "path": "Colliders/Wall 12",
+            "fingerprint": "9f0c29a9cff1ef1b1c99d1d4e213c6027e19a73725d6a9e760ec2c40dd8ee8ef"
+        },
+        {
+            "path": "Colliders/Wall 3",
+            "fingerprint": "3160afaff18cfc2f8a3cf9d064fafc3cfc7ff9d3296d9239dc4a58af991f1ff3"
+        },
+        {
+            "path": "Colliders/Wall 4",
+            "fingerprint": "0656676c7d87514a6a94670733a4b5408875df1512563323a8911d36371394f6"
+        },
+        {
+            "path": "Colliders/Wall 5",
+            "fingerprint": "a1eef87e603a90dd2e6d5d3b047addd70cbd6c9871d7e3ec675a203f5fb9c52c"
+        },
+        {
+            "path": "Metal",
+            "fingerprint": "cacf08ed4afeb41c6b3a1fdc95f8c81ad30c0cf443e067770a823ae262d37149"
+        },
+        {
+            "path": "NearGround",
+            "fingerprint": "870fe4cc0d8c1fbcf845f570bf4362f0a4b523c6fe615b35eb0e5389373a72e5"
+        },
+        {
+            "path": "Probes",
+            "fingerprint": "b4923924f1ddcfeb5f43242715388c05e52b29ff407470c6af80bcca5e10d41e"
+        },
+        {
+            "path": "Reflection",
+            "fingerprint": "1590ea9817701e37a78184833e1185a6f0f6ac2018fca2fb7182a6a0327a25ff"
+        },
+        {
+            "path": "Shell",
+            "fingerprint": "913d2999c92bec84195a8acd18baff82019aef9402fb5b1e818d190f2a3e934f"
+        },
+        {
+            "path": "Signs",
+            "fingerprint": "d120b891979eedbf58a5b5401df3397dcbd3cd5fbcd3cf51839f157749a09afd"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}

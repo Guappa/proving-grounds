@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ContactShadowSeeThrough
+  m_Shader: {fileID: 4800000, guid: a190de3181479de4883387d02be83b51, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Ground:
+        m_Texture: {fileID: 2800000, guid: ad2a4a39f57c62a4aaf96d249d3c0588, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Views:
+        m_Texture: {fileID: 2800000, guid: 1c67b720251526342bef582e42ffa97e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BenchTop: 0.753
+    - _Blur: 0.2
+    - _FadeHeight: 1.8
+    - _OnGround: 0
+    - _SeeThrough: 1
+    - _Strength: 0.45
+    m_Colors:
+    - _BenchA: {r: -23.2, g: 8.2, b: 0.35, a: 0.7}
+    - _BenchB: {r: 17.5, g: 11.2, b: 0.35, a: 0.7}
+    - _Floor: {r: 12, g: 28, b: 48, a: 42}
+    - _GroundArea: {r: -62, g: -48, b: 162, a: 191}
+    - _Surface0: {r: -23.2, g: 8.199999, b: 0.3500001, a: 0.7000001}
+    - _Surface1: {r: -28, g: -30.5, b: 0.9, a: 0.3}
+    - _Surface10: {r: -24, g: -30, b: 36, a: 16}
+    - _Surface11: {r: -48, g: -3, b: 12, a: 11}
+    - _Surface12: {r: 0, g: 0, b: -1, a: -1}
+    - _Surface13: {r: 0, g: 0, b: -1, a: -1}
+    - _Surface14: {r: 0, g: 0, b: -1, a: -1}
+    - _Surface15: {r: 0, g: 0, b: -1, a: -1}
+    - _Surface2: {r: -39.15, g: -29.6, b: 0.30000016, a: 0.90000015}
+    - _Surface3: {r: -41.499996, g: -25.705002, b: 0.31000003, a: 0.22500005}
+    - _Surface4: {r: -57.299995, g: -29.3, b: 0.24000001, a: 0.24000001}
+    - _Surface5: {r: -51.699997, g: -25.300001, b: 0.24000001, a: 0.24000001}
+    - _Surface6: {r: -39.5, g: -36.7, b: 0.24000001, a: 0.24000001}
+    - _Surface7: {r: -32.85, g: -7.5, b: 0.30000016, a: 0.90000015}
+    - _Surface8: {r: -14.199999, g: 22.399998, b: 0.70000017, a: 0.35000008}
+    - _Surface9: {r: 21.3, g: 41.6, b: 0.24000005, a: 0.24000005}
+    - _TopsA: {r: 0.75, g: 0.75, b: 0.75, a: 0.78}
+    - _TopsB: {r: 0.85, g: 0.85, b: 0.85, a: 0.75}
+    - _TopsC: {r: 0.75, g: 0.85, b: 0, a: 0}
+    - _TopsD: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

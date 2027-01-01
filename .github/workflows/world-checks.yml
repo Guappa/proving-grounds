@@ -1,0 +1,16 @@
+# A world's CI, copied once to its .github/workflows/: the checks themselves live in the kit and follow the tag named here,
+# so move this tag with the page's kit pin.
+name: checks
+
+on:
+  # By hand only, before an upload: a run on every push would use up a private repo's monthly minutes.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: Guappa/AltspaceVR-Kit/.github/workflows/world-checks.yml@v0.78.0
+  secrets:
+    uses: Guappa/AltspaceVR-Kit/.github/workflows/secret-scan.yml@v0.78.0

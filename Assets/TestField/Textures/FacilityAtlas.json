@@ -1,0 +1,25 @@
+{
+  "size": 2048,
+  "padding": 8,
+  "regions": [
+    { "name": "floorPlain", "x": 0, "y": 0, "width": 512, "height": 512, "padding": 40 },
+    { "name": "floorWorn", "x": 512, "y": 0, "width": 512, "height": 512, "padding": 40 },
+    { "name": "markCorner", "x": 1024, "y": 0, "width": 512, "height": 512, "padding": 40 },
+    { "name": "markEdge", "x": 1536, "y": 0, "width": 512, "height": 512, "padding": 40 },
+    { "name": "wallPlain", "x": 0, "y": 512, "width": 512, "height": 1024 },
+    { "name": "wallVent", "x": 512, "y": 512, "width": 512, "height": 1024 },
+    { "name": "markNumber", "x": 1024, "y": 512, "width": 512, "height": 512 },
+    { "name": "steel", "x": 1536, "y": 512, "width": 256, "height": 256 },
+    { "name": "slate", "x": 1792, "y": 512, "width": 256, "height": 256 },
+    { "name": "amber", "x": 1536, "y": 768, "width": 256, "height": 256 },
+    { "name": "rubber", "x": 1792, "y": 768, "width": 256, "height": 256 },
+    { "name": "board", "x": 1024, "y": 1024, "width": 768, "height": 512 },
+    { "name": "malletSide", "x": 1792, "y": 1024, "width": 256, "height": 128 },
+    { "name": "ball", "x": 0, "y": 1536, "width": 1024, "height": 512 },
+    { "name": "crateLight", "x": 1024, "y": 1536, "width": 512, "height": 512 },
+    { "name": "crateHeavy", "x": 1536, "y": 1536, "width": 512, "height": 512 },
+    { "name": "hillNear", "x": 1792, "y": 1152, "width": 128, "height": 128, "padding": 16 },
+    { "name": "hillFar", "x": 1920, "y": 1152, "width": 128, "height": 128, "padding": 16 },
+    { "name": "pine", "x": 1792, "y": 1280, "width": 128, "height": 128 }
+  ]
+}

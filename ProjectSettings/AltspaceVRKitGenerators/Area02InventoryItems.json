@@ -1,0 +1,319 @@
+{
+    "recorded": true,
+    "rootName": "Area02InventoryItems",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "Area02InventoryItems",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "2913629fca63ef6949cab03e87d5a1e076a754865ba9720260e70bb9ed125ba8"
+        },
+        {
+            "path": "Colliders",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Colliders/Floor 7",
+            "fingerprint": "2a3b61cbc343b40d72450b24d2ab7935829b5a0d27966c972e6f6fc466c4aafb"
+        },
+        {
+            "path": "Colliders/Floor 8",
+            "fingerprint": "12c598072f614e4732691b7adeae4233ff97309d4c9c5a2d1d921dafe6749aa9"
+        },
+        {
+            "path": "Colliders/Prop 16",
+            "fingerprint": "5ea0eac06b1ec40d9a8683a27c6c277e383287f63451b749c8f600310e779e86"
+        },
+        {
+            "path": "Colliders/Prop 17",
+            "fingerprint": "406c2faf709bdcf8f8435697fe7d9ec8b421fbdfe1a2bfa37c6f1f3311b38c56"
+        },
+        {
+            "path": "Colliders/Wall 1",
+            "fingerprint": "efae3a980542adbfa50e71b1aa269453d206093c9980cdc58104a86e6f4f1e82"
+        },
+        {
+            "path": "Colliders/Wall 10",
+            "fingerprint": "8e761c59d3aa79be66591ca4f320838b0fe8c65d0a45e905888eca11338f3e79"
+        },
+        {
+            "path": "Colliders/Wall 11",
+            "fingerprint": "1d30f3a71c5c60dd2d8a8e307b625b3fd5086bd9f735148df86436810b9d0202"
+        },
+        {
+            "path": "Colliders/Wall 12",
+            "fingerprint": "c32902b13e6457c72737d8cf0539f61b333ab0e3efe91f041106f7a4afe4428c"
+        },
+        {
+            "path": "Colliders/Wall 13",
+            "fingerprint": "e9353fcb913f9681fd739ef85cd6c35b6bed8584d31c4909f62e0e0266793ef3"
+        },
+        {
+            "path": "Colliders/Wall 14",
+            "fingerprint": "ac2cf31d9c32b7392664731a3dd7ade4f94376da4ce722508defcafef1c5d5a0"
+        },
+        {
+            "path": "Colliders/Wall 15",
+            "fingerprint": "bfab4ca9849ccd10d03b6a5bff9dca45e2f73176a702607369dd3b2422a3e0c6"
+        },
+        {
+            "path": "Colliders/Wall 2",
+            "fingerprint": "f8aa522c9568eeb79833413c652a3cdedfbee5a22f1d51f2e9cf3641e90b1982"
+        },
+        {
+            "path": "Colliders/Wall 3",
+            "fingerprint": "373c7510b313e1aaa4639973b6623d9dca6c4debd50fbe58e6541410f6cccbac"
+        },
+        {
+            "path": "Colliders/Wall 4",
+            "fingerprint": "97fe49ecef5410899ec06a8b396d30b341cdacc47f9acfa1c68335ee3181c0d6"
+        },
+        {
+            "path": "Colliders/Wall 5",
+            "fingerprint": "7cb29f9f18d093c0db5bafb614c50558c0608e0fccf9d931afd750a1d49a92cc"
+        },
+        {
+            "path": "Colliders/Wall 6",
+            "fingerprint": "e02a3247ba86fc1af51d962d1e178fa7ec16a2eee0ab9b677ed2fbe228850ea8"
+        },
+        {
+            "path": "Colliders/Wall 9",
+            "fingerprint": "b452e2e920af41903a76e21564377d63470b3dfa88c73e8ed4a70cce6c54555f"
+        },
+        {
+            "path": "Floor",
+            "fingerprint": "30dd4c074632bc3ee9337c1e7b96743ba79747604390eb9e5168403fe705e4c0"
+        },
+        {
+            "path": "Glass",
+            "fingerprint": "4437e96aab9bbb51bad4d0237d8dfb83cb9203848e957f64b3a1cff558099bec"
+        },
+        {
+            "path": "LampLights",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "LampLights/Lamp 1 point 1",
+            "fingerprint": "c18cb9c2bd828cba0e06487cb1852b5cd88c3b60eab82a7965baef8a64e5466a"
+        },
+        {
+            "path": "LampLights/Lamp 1 point 2",
+            "fingerprint": "0552b251eb07e8c8f00e6ded8d5629a21084edf0d9a9e9fe9c6dd479ec177250"
+        },
+        {
+            "path": "LampLights/Lamp 1 point 3",
+            "fingerprint": "70115ffad2b415cdcf3bd36768f963782847e984d536df371a4332063847722a"
+        },
+        {
+            "path": "LampLights/Lamp 1 point 4",
+            "fingerprint": "faff64870a48e4f9ff7e834f909c72fde9888f694f025f9d993097643646ab6e"
+        },
+        {
+            "path": "LampLights/Lamp 10 point 1",
+            "fingerprint": "ab9bfdb66b5ebb187dd52314a45bda9bda061a891db1ae9ec32af097b01b04ec"
+        },
+        {
+            "path": "LampLights/Lamp 10 point 2",
+            "fingerprint": "4dcdd38fe86e4d61295b6d7af06f2aacb7c454275198927958cc123e53fe3895"
+        },
+        {
+            "path": "LampLights/Lamp 10 point 3",
+            "fingerprint": "e213775d9e8dd0193e2511809ed18c251bd08cc7dc660385ca18cc62370bc9bb"
+        },
+        {
+            "path": "LampLights/Lamp 10 point 4",
+            "fingerprint": "57004cb6abc1880f89ab960b028f704b10efebbcc2213b4bbc128e52aafa7ca2"
+        },
+        {
+            "path": "LampLights/Lamp 11 point 1",
+            "fingerprint": "90af11f9e4287692e897ff78a61c4ee0ecc82b365d3d024d3f3ba0ceb05b4b5a"
+        },
+        {
+            "path": "LampLights/Lamp 11 point 2",
+            "fingerprint": "66d3b89f1c1caa1fbd40beeca5ea763a550a469a41d46b741564726680abac20"
+        },
+        {
+            "path": "LampLights/Lamp 11 point 3",
+            "fingerprint": "524fa648e4662a2077d600b3d26a3bd34f718b6a1b0e584d0aba3b8cdba5d1ea"
+        },
+        {
+            "path": "LampLights/Lamp 11 point 4",
+            "fingerprint": "0b10de022257e646ae0982d0e8ab20d2b760e59b46f5241aa7efb312af7d3a38"
+        },
+        {
+            "path": "LampLights/Lamp 12 point 1",
+            "fingerprint": "319b12ced40767701888e7814b687db3b0c85dfb1ff17f1bb109df6946458d7d"
+        },
+        {
+            "path": "LampLights/Lamp 12 point 2",
+            "fingerprint": "e209e692527c97889a482ebdedb5bcb731b2c11390e644ccdbf71ff7a363eae6"
+        },
+        {
+            "path": "LampLights/Lamp 12 point 3",
+            "fingerprint": "cdeb19078ec6c06e4a3837f990677b1945fc91809adaf5e3d7cce9a45bb3efde"
+        },
+        {
+            "path": "LampLights/Lamp 12 point 4",
+            "fingerprint": "3640953068b51e313dd0d2a04961c6984b6c12b3e39bb70e60bcda57bd2542a1"
+        },
+        {
+            "path": "LampLights/Lamp 2 point 1",
+            "fingerprint": "b675cae134fc21fe5ee856259757c9b8021ccb69e47375f9da96feecfa250b46"
+        },
+        {
+            "path": "LampLights/Lamp 2 point 2",
+            "fingerprint": "5f32048224f5652eeda84cfca4a8f7f780cb5f3ae29999e6305437875aec4732"
+        },
+        {
+            "path": "LampLights/Lamp 2 point 3",
+            "fingerprint": "ef0ab80356540ad9c13eabceddbdf1fa711db2670564368ed078f5399f2cdec9"
+        },
+        {
+            "path": "LampLights/Lamp 2 point 4",
+            "fingerprint": "faa12550170b7d2b88bd207279022c2e366cb1c94ad701915fc2c54c52bc0164"
+        },
+        {
+            "path": "LampLights/Lamp 3 point 1",
+            "fingerprint": "e07783e7877f2a25df1fdb69505b9f5b0fd97be4a39db7543bc924368c8d6d54"
+        },
+        {
+            "path": "LampLights/Lamp 3 point 2",
+            "fingerprint": "f9f565d9198c2d56ff2f57d5aae96573bc7eefa637cb5c6a69ce3c3a3c09e33e"
+        },
+        {
+            "path": "LampLights/Lamp 3 point 3",
+            "fingerprint": "9ae2f917be54ab72458e43d82bd0207bb9ff941272304c9b7dfdc214fd62dbfe"
+        },
+        {
+            "path": "LampLights/Lamp 3 point 4",
+            "fingerprint": "dbbee03f4f02d870c45498ad0de7007f7e6ef0c08110f0d6d4b4921664b2145f"
+        },
+        {
+            "path": "LampLights/Lamp 4 point 1",
+            "fingerprint": "d588455a1a5ad8cf7a4c9a353a4084d23f7840088e3b32db0e3bfe9db727ea5c"
+        },
+        {
+            "path": "LampLights/Lamp 4 point 2",
+            "fingerprint": "801aa36316f8029112429cfb6dd0fa6332d2cf1a4983876133879454deefb962"
+        },
+        {
+            "path": "LampLights/Lamp 4 point 3",
+            "fingerprint": "98083838144dff83a4b8be9567f348efe0082e2902b77c8d1e254ffaebb663a3"
+        },
+        {
+            "path": "LampLights/Lamp 4 point 4",
+            "fingerprint": "a6f0dfb7acb833fdda8ff54986cd5879ba32c51624133e8c73d6c650a381ae16"
+        },
+        {
+            "path": "LampLights/Lamp 5 point 1",
+            "fingerprint": "0a94d47a6795e27fab4091cf430123c24d25b63f458a8b4187334f45ea0286dd"
+        },
+        {
+            "path": "LampLights/Lamp 5 point 2",
+            "fingerprint": "1564f5e1c64e473a821d5edd876171a2bd0e97ec97a6d608563659190867da2f"
+        },
+        {
+            "path": "LampLights/Lamp 5 point 3",
+            "fingerprint": "9ae8c01f985f34c3c999ad6f252f3035f3e131b14ca060224ffd0e1cd1a712b3"
+        },
+        {
+            "path": "LampLights/Lamp 5 point 4",
+            "fingerprint": "885c298758f09fb0e7b0c284e812f22d8b88c8fb9968ed9a327a9dc6661a08f5"
+        },
+        {
+            "path": "LampLights/Lamp 6 point 1",
+            "fingerprint": "218cdaab7fa7efbdb9c7ffa4a6cbad4cde1fc75b8a942a3972dd7bae7953ea77"
+        },
+        {
+            "path": "LampLights/Lamp 6 point 2",
+            "fingerprint": "870e6c802395f911d41445fa8cd31633ff4b19c2bc02848e832e9c9f2366d368"
+        },
+        {
+            "path": "LampLights/Lamp 6 point 3",
+            "fingerprint": "a0c56b246f676fe35ad1d150422f098179064d8b9c9ed475fde5c83902b301ec"
+        },
+        {
+            "path": "LampLights/Lamp 6 point 4",
+            "fingerprint": "0143e6a21f55d59ceeaaa0619e7436a794064949ff7616e1b0e8e13dbb8ef412"
+        },
+        {
+            "path": "LampLights/Lamp 7 point 1",
+            "fingerprint": "d55378ea5302b0fa7d17f04cbe82f59676ca26b90a17bba1b465fa087c514705"
+        },
+        {
+            "path": "LampLights/Lamp 7 point 2",
+            "fingerprint": "40a9c676d46fd5e5ae661323e2ec4fcb06ae051fe7ad252589ae093499ed3f3d"
+        },
+        {
+            "path": "LampLights/Lamp 7 point 3",
+            "fingerprint": "da3ca0771d3bff977a440e9831e45e15de1a53b25e16a01d7b9e7b5f546a0af1"
+        },
+        {
+            "path": "LampLights/Lamp 7 point 4",
+            "fingerprint": "07ad12875efb993cb1ca1d73ac79a62b5bb387d85dd2c7df72d538b388d58553"
+        },
+        {
+            "path": "LampLights/Lamp 8 point 1",
+            "fingerprint": "0cc6e946ab5ff0d54ffad667d37074691bfc7dbe286a9426e114f9879f9258ff"
+        },
+        {
+            "path": "LampLights/Lamp 8 point 2",
+            "fingerprint": "78380636a206763c4a2986162f2f9a5e66f7b35883807ea007be92cb9cc68e68"
+        },
+        {
+            "path": "LampLights/Lamp 8 point 3",
+            "fingerprint": "168d56bb5d379719d7775fc29477fe9da0b8ec338bc29e7439956b6103ae2bff"
+        },
+        {
+            "path": "LampLights/Lamp 8 point 4",
+            "fingerprint": "720b4cef3e17a1d45d82a3cae926450469b1b4cad65623ecfb7dbb7e4e0d3aec"
+        },
+        {
+            "path": "LampLights/Lamp 9 point 1",
+            "fingerprint": "64e5e868904b2c31ce55f8a987696a5e28bb26d655a6bca092e5ce63e4db0e98"
+        },
+        {
+            "path": "LampLights/Lamp 9 point 2",
+            "fingerprint": "ea6bcec0a254d6f8d9ccc85ce3d86208b71ee5d9f59592618e6d492e3901ba57"
+        },
+        {
+            "path": "LampLights/Lamp 9 point 3",
+            "fingerprint": "aed342379afe8b2d254f3e1f343da19dd01bc12c9f79c7068b878a78293994e2"
+        },
+        {
+            "path": "LampLights/Lamp 9 point 4",
+            "fingerprint": "2b01d9707768dc6cfb4a5283280b7beb52d15bceb81d79c7b33b7cf4ecc9cd34"
+        },
+        {
+            "path": "Lamps",
+            "fingerprint": "c05d63923d20ed62f3362376bab2d4df6f5643d6af0d20f21c4afce49c5f1bde"
+        },
+        {
+            "path": "Metal",
+            "fingerprint": "378b83c12203adc63290d6983b1a2fc737660c41f5fe36afb286e1fafa4a1d1a"
+        },
+        {
+            "path": "Probes",
+            "fingerprint": "d43f5b25f44fc46d275768f9605265ec4d1ac2896a20a8fb1ffaeb735b7f4b30"
+        },
+        {
+            "path": "Reflection",
+            "fingerprint": "8dcbdee63395b560640efb07ab2cd6eb3a12d3d26fc65680b1d279d0e33b6cd9"
+        },
+        {
+            "path": "Shell",
+            "fingerprint": "5b0351bd771b823819fbb2fa06ba1375fc3a833177f259eaad87aa96f1c18883"
+        },
+        {
+            "path": "Signs",
+            "fingerprint": "ba11cb46ecace2e615c65d533501eaacb865f1429ea5763a7982eede6e4fce0b"
+        },
+        {
+            "path": "Underlay",
+            "fingerprint": "01692b5378ded918fbc3bb4f729eba2c1d061ce288ab0da08c7167f0dca09a46"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}

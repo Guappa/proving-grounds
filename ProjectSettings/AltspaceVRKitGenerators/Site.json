@@ -1,0 +1,191 @@
+{
+    "recorded": true,
+    "rootName": "Site",
+    "scenePath": "Assets/Scenes/TestField.unity",
+    "rootPath": "Site",
+    "objects": [
+        {
+            "path": ".",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Colliders",
+            "fingerprint": "dbe6bbb6fe5f02c8aa8a6e38bea2ff013658150248e87f1de864155855bdcc57"
+        },
+        {
+            "path": "Colliders/Floor 23",
+            "fingerprint": "ccbec1c946d7e2683e431305b4d6cb908e3ef2f7851cc03ff369af1715b9ceb7"
+        },
+        {
+            "path": "Colliders/Floor 24",
+            "fingerprint": "83311598489c56b859598ff6c379598177c68edc4ddae81e76ddb42ca6037eb0"
+        },
+        {
+            "path": "Colliders/Floor 25",
+            "fingerprint": "d23652f66e4a7dc384b398fcd66b0667cdd66f19b6a7c07886887b03ee8459c1"
+        },
+        {
+            "path": "Colliders/Floor 26",
+            "fingerprint": "d00d19e46b66f13b3af85659af4d37fa2755ace09eb4087741d50874cd1241ed"
+        },
+        {
+            "path": "Colliders/Floor 27",
+            "fingerprint": "bbf4353d770475fa87a83db153bc16369d3eaab576bfe303458a13f03bd24c64"
+        },
+        {
+            "path": "Colliders/Floor 28",
+            "fingerprint": "2e485b4c5e93e722219913f03ea4e3c0f28647d818c1d78fc2d4b9cf82cd6c0a"
+        },
+        {
+            "path": "Colliders/Floor 29",
+            "fingerprint": "9ab003390ec377003db758ae9ba1d85101ec5e5daf52dc570eec547771640b70"
+        },
+        {
+            "path": "Colliders/Floor 30",
+            "fingerprint": "1a22e24c03d03cf16fbeb7f6e6699b99ccd5b876612c29953bf6d61f897894b1"
+        },
+        {
+            "path": "Colliders/Floor 31",
+            "fingerprint": "c9c63afb3f9e4a547b30e309841d49fdaf64dc16e7c368d0f75ad41fc71f5707"
+        },
+        {
+            "path": "Colliders/Floor 32",
+            "fingerprint": "564ee86564ed20a29763755fec1e8293232c83529cbaec9cb3fb2230405578e0"
+        },
+        {
+            "path": "Colliders/Floor 33",
+            "fingerprint": "d577138f629a18b7ece70b253076ad455d12b084766a0bc2a62f6beb4dfc4d86"
+        },
+        {
+            "path": "Colliders/Floor 34",
+            "fingerprint": "20947089c89cc9adf5be1edf9137ebba9558dd521b3614f3283c383f9093f2d3"
+        },
+        {
+            "path": "Colliders/Floor 35",
+            "fingerprint": "64e2ff44ac0620d430b171675cbf0602682b932a4b6eb2bb7cb02270037aac7d"
+        },
+        {
+            "path": "Colliders/Floor 36",
+            "fingerprint": "8db2832770a964bb6144d3eef6c1575108b824556af0277bef52424f11fa1763"
+        },
+        {
+            "path": "Colliders/Floor 37",
+            "fingerprint": "41b190ff39103fd642ecf57ab8f451a67b8e288ad3caa7e9d9ffa050056bb9c8"
+        },
+        {
+            "path": "Colliders/Wall 1",
+            "fingerprint": "48df166b401a3b56ca84359fba08ac42c6ba9a9c7d732bc5d9be5497a4309d8e"
+        },
+        {
+            "path": "Colliders/Wall 10",
+            "fingerprint": "43fea045717fba4619da238c948b6455e5b4a95252631f22673b1740054b7332"
+        },
+        {
+            "path": "Colliders/Wall 11",
+            "fingerprint": "ed218ffc85a71d2ade831ee2ac4694a0e3deebe121a8da0149efe077325937a7"
+        },
+        {
+            "path": "Colliders/Wall 12",
+            "fingerprint": "5f6321804a84987b3ee1f3557aa0235b90b0d340f64d63d78484e2115aeda238"
+        },
+        {
+            "path": "Colliders/Wall 13",
+            "fingerprint": "a11e4090f3c7c2f3ed8e636b1a14324ba8a6ab1e8dfd9e8f4cbcda450945c0ad"
+        },
+        {
+            "path": "Colliders/Wall 14",
+            "fingerprint": "3df29e2b047f427275da7ba9da26481db7eea85975da2c3504c0b8e50615caa2"
+        },
+        {
+            "path": "Colliders/Wall 15",
+            "fingerprint": "de479cbd365d20fb0e59cef1fa8ce47e7a3ecfee3c76d2a27f71318825b0b7a7"
+        },
+        {
+            "path": "Colliders/Wall 16",
+            "fingerprint": "c7399ae86e54c8a4cecc13b4c2595b54218e34bdf71287f5bdb4beef4280412c"
+        },
+        {
+            "path": "Colliders/Wall 17",
+            "fingerprint": "86e1d1ab6b0e5ed81ce82405a8a1e17b6a698ee0d7b7886b841fff1312814878"
+        },
+        {
+            "path": "Colliders/Wall 18",
+            "fingerprint": "30b0dcf7b0daa2be071a28a944b05ebefd3fd12aded5d38f493fc7735be05b60"
+        },
+        {
+            "path": "Colliders/Wall 19",
+            "fingerprint": "2cd170c0228aeb6c1b53f0fe6276950388b19461d155d49cd079176a9bd96850"
+        },
+        {
+            "path": "Colliders/Wall 2",
+            "fingerprint": "2468b1e66ddfc0be48016b406c66530ba7d50eb44d0d259886b7ad71386977ea"
+        },
+        {
+            "path": "Colliders/Wall 20",
+            "fingerprint": "cc530e859f8ffaff9d1298c87285807fd22e1892130fa1cddfd4844617fb7076"
+        },
+        {
+            "path": "Colliders/Wall 21",
+            "fingerprint": "edf1055f2588e773f833d53b77fe9980ae0f6d8e8ca83ebdda77af28115c7ffc"
+        },
+        {
+            "path": "Colliders/Wall 22",
+            "fingerprint": "5793e4144c975fdd901b90df5db11ddfbbf02b26548424a303468c842e36d9a7"
+        },
+        {
+            "path": "Colliders/Wall 3",
+            "fingerprint": "c466231fb5711dae14447d490a1d1049df2f441bb0696d9d2758b922febba49b"
+        },
+        {
+            "path": "Colliders/Wall 4",
+            "fingerprint": "e4932b9d90d7dc2e86e35b141e883a511f2a1824a73d2769bb879e57d3075026"
+        },
+        {
+            "path": "Colliders/Wall 5",
+            "fingerprint": "1864f3adfa1e8e92472357692e7645a5f27b3cf469d483474b817a2aa59d7651"
+        },
+        {
+            "path": "Colliders/Wall 6",
+            "fingerprint": "7584f232d013291cb569a1e33f66eae76318452d730b13add2287ce5912e985e"
+        },
+        {
+            "path": "Colliders/Wall 7",
+            "fingerprint": "c9b1f4c473a4edab933c29ca02e4de45afda0c4d447b3d40ccd1a75b77f0c59a"
+        },
+        {
+            "path": "Colliders/Wall 8",
+            "fingerprint": "062c223e3c6691585fb6d93071018aaab79fa68826619cd255615782fe3e3b15"
+        },
+        {
+            "path": "Colliders/Wall 9",
+            "fingerprint": "774b27d2f945e6f04f0f1ff43f34b6c54321415e91d41e1d4f9221a09c5e2ee6"
+        },
+        {
+            "path": "OpenAir",
+            "fingerprint": "134da865e335d3e3989871358edfc8c2f6e53dc0cb7a2bb7534758236384e83d"
+        },
+        {
+            "path": "Roof",
+            "fingerprint": "9cf106b11c6b3da76e3257317862f5e77a71d03a16101f4ce9f7f21e097c76ae"
+        },
+        {
+            "path": "Shell",
+            "fingerprint": "958065217b100296696e7eaa4a8bdfc3049fdb125c5d493b7cdb469f1a87e4ea"
+        },
+        {
+            "path": "Sky",
+            "fingerprint": "e3edc5e6f6b6eaecd51e9758fc73fc2ab330994019a156c3e56c50fea53e0220"
+        },
+        {
+            "path": "SkyLight",
+            "fingerprint": "7b09240dcc14daa04d1c436ff528a0d9965d02673b845e2e36177a0dbe0abd19"
+        },
+        {
+            "path": "Sun",
+            "fingerprint": "8c9d30384423b76de9bfa43fa694d9e34a07314d15bee2e9677037fb21701bc7"
+        }
+    ],
+    "exclusions": [],
+    "pending": [],
+    "heldParents": []
+}
