@@ -1,4 +1,4 @@
-// build {"id":"test-field-6250ed8cafa1","builtAt":1798756656315,"compatibility":1,"version":"0.7.4"}
+// build {"id":"test-field-2295d9a6b225","builtAt":1798846874044,"compatibility":1,"version":"0.7.5"}
 /*! Built with AltspaceVR-Kit v0.78.0 - github.com/Guappa/AltspaceVR-Kit */
 /*! Built against com.sidequest.creator-sdk 4.0.50 */
 "use strict";
@@ -7,7 +7,7 @@
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
   // <define:BUILD_STAMP>
-  var define_BUILD_STAMP_default = { id: "test-field-6250ed8cafa1", builtAt: 1798756656315, compatibility: 1, version: "0.7.4" };
+  var define_BUILD_STAMP_default = { id: "test-field-2295d9a6b225", builtAt: 1798846874044, compatibility: 1, version: "0.7.5" };
 
   // node_modules/altspacevr-kit/dist/src/text.js
   var TEXT = {

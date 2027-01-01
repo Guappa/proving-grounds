@@ -13,17 +13,15 @@ namespace TestField.Building
     // whoever isn't their own size gets a button of their own that brings it back.
     static class PlayerSize
     {
-        internal const string Root = "PlayerSize", Wanted = "wanted", Riding = "riding", SafeUntil = "safeUntil", Rests = "rests", Size = "size", FlatScreen = "flatScreen", Leaving = "leaving", Straightens = "straightens", Step = "step", BallsFound = "ballsFound", Carry = "carry";
-        internal const float OwnSize = 1f, Smallest = 0.25f, Largest = 4f, RidingSize = Smallest, SafeSeconds = 3f, StraighteningSize = 0.5f;
-        const string Next = "next", FramesLost = "framesLost", Ball = "ball", BallBody = "ballBody", KnowsBall = "knowsBall", Seats = "seats", Sits = "sits", LookAtSeatsAt = "lookAtSeatsAt";
+        internal const string Root = "PlayerSize", Wanted = "wanted", Riding = "riding", SafeUntil = "safeUntil", Rests = "rests", Size = "size", FlatScreen = "flatScreen", Leaving = "leaving", Step = "step", BallsFound = "ballsFound", Carry = "carry";
+        internal const float OwnSize = 1f, Smallest = 0.25f, Largest = 4f, RidingSize = Smallest, SafeSeconds = 3f;
+        const string Next = "next", FramesLost = "framesLost", Ball = "ball", Settings = "sceneSettings", Seats = "seats", Sits = "sits", LookAtSeatsAt = "lookAtSeatsAt";
         const string IsPlaced = "isPlaced", Yaw = "yaw", Panel = "panel", Button = "button", Line = "line", Sound = "sizeSound";
 
-        // Whoever comes from another world may arrive walking askew. A change to another size and back sets that right.
-        // The walking ball needs a few frames held straight before the size changes, and is held until it is as big as it should be. The SDK keeps
-        // a player small until there is room for them, so that can take a while.
-        const float ChangeOnStep = 5f, HeldUntilStep = 8f, NoRoomFromStep = 45f, AsksAgainAfter = 90f, SameSize = 0.02f;
-        // The ball can't be found while its player sits and for a moment after, but it can still be turned by whoever remembers it.
-        const float FramesLostAtMost = 600f, LooksAtSeatsEvery = 0.25f;
+        // A change is over once the walking ball is as big as it should be. The SDK keeps a player small until there is room for them, so that can take a while.
+        const float Begins = 1f, AsksOnStep = 2f, NoRoomFromStep = 45f, AsksAgainAfter = 90f, SameSize = 0.02f;
+        // The ball can't be found while its player sits, for a moment after, and under somebody who arrives four times their size. Whoever doesn't sit is asked all the same.
+        const float AsksOnFrameLost = 30f, FramesLostAtMost = 600f, LooksAtSeatsEvery = 0.25f;
         const int PlayerBodyLayer = 23;
         const string WalkingBall = "LocoBall";
         const float BodyReach = 2.5f;
@@ -45,11 +43,10 @@ namespace TestField.Building
 
             var variables = ExperimentParts.Run(root.gameObject, Graph());
             foreach (var size in new[] { Wanted, Size, Next }) variables.Set(size, OwnSize);
-            foreach (var number in new[] { Step, FramesLost, BallsFound, LookAtSeatsAt, SafeUntil, Yaw }) variables.Set(number, 0f);
+            foreach (var number in new[] { FramesLost, BallsFound, LookAtSeatsAt, SafeUntil, Yaw }) variables.Set(number, 0f);
             foreach (var flag in new[] { Riding, IsPlaced, Sits }) variables.Set(flag, false);
-            StartRepairs(variables);
             variables.Set(Ball, null);
-            RememberBall(variables);
+            Begin(variables);
             KnowSeats(variables);
             variables.Set(Panel, panel);
             variables.Set(Button, button);
@@ -62,13 +59,12 @@ namespace TestField.Building
         }
 
         // Keeps the object, the button and everything that points at them.
-        [MenuItem("Tools/Test Field/Experiments/Fit Walking Repairs")]
-        static void FitRepairs()
+        [MenuItem("Tools/Test Field/Experiments/Fit Player Size")]
+        static void Fit()
         {
             Graph();
             var holder = GameObject.Find(Root);
-            StartRepairs(Variables.Object(holder));
-            RememberBall(Variables.Object(holder));
+            Begin(Variables.Object(holder));
             EditorUtility.SetDirty(holder.GetComponent<Variables>());
             EditorSceneManager.MarkSceneDirty(holder.scene);
             EditorSceneManager.SaveScene(holder.scene);
@@ -89,18 +85,21 @@ namespace TestField.Building
             variables.Set(Carry, GameObject.Find(CarryPeople.Root));
         }
 
-        static void StartRepairs(VariableDeclarations variables)
+        // Everyone is asked for their own size on arrival, as another world may send them here small or large.
+        static void Begin(VariableDeclarations variables)
         {
             variables.Set(Leaving, false);
-            variables.Set(Straightens, true);
+            variables.Set(Rests, false);
+            variables.Set(Step, Begins);
+            variables.Set(Settings, SceneSettings());
         }
 
-        // Looked for from the start, as a player may sit down before their size ever changes.
-        static void RememberBall(VariableDeclarations variables)
+        // The scene's one component: a second would write its own voice and jump values over this one's.
+        internal static BSSettings SceneSettings()
         {
-            variables.Set(BallBody, null);
-            variables.Set(KnowsBall, false);
-            variables.Set(Rests, false);
+            var all = Object.FindObjectsByType<BSSettings>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            if (all.Length != 1) throw new System.InvalidOperationException($"The scene has {all.Length} Scene Settings components, and the player's size needs exactly one. Keep the one on 'Voice reach' in the meeting hall.");
+            return all[0];
         }
 
         static GameObject Plate(Transform panel)
@@ -133,13 +132,10 @@ namespace TestField.Building
 
             var awake = writer.When(writer.Not(writer.Get(Rests)));
             writer.Flow(writer.Add(new Update()).trigger, awake.enter);
-            var steps = writer.Add(new Sequence { outputCount = 3 });
+            var steps = writer.Add(new Sequence { outputCount = 2 });
             writer.Flow(awake.ifTrue, steps.enter);
-            var isNew = writer.When(writer.Not(writer.Get(KnowsBall)));
-            writer.Flow(steps.multiOutputs[0], isNew.enter);
-            LookForBall(writer, isNew.ifTrue);
-            Resize(writer, steps.multiOutputs[1]);
-            writer.InOrder(steps.multiOutputs[2], writer.Set(Rests, writer.Both(writer.Both(writer.Get(KnowsBall), writer.Both(IsOwn(writer, Size), IsOwn(writer, Wanted))), writer.Both(writer.Not(writer.Get(Riding)), writer.IsSame(writer.Get(Step), 0f)))));
+            Resize(writer, steps.multiOutputs[0]);
+            writer.InOrder(steps.multiOutputs[1], writer.Set(Rests, writer.Both(writer.Both(IsOwn(writer, Size), IsOwn(writer, Wanted)), writer.Both(writer.Not(writer.Get(Riding)), writer.IsSame(writer.Get(Step), 0f)))));
             // After the head has moved, or the button trails a frame behind the view.
             ShowButton(writer);
             Leave(writer);
@@ -148,26 +144,17 @@ namespace TestField.Building
 
         static ValueOutput IsOwn(GraphWriter writer, string size) => writer.IsSame(writer.Get(size), OwnSize);
 
-        static ValueOutput Target(GraphWriter writer) =>
-            writer.Choose(writer.Get(Straightens), StraighteningSize, writer.Choose(writer.Get(Riding), RidingSize, writer.Get(Wanted)));
+        static ValueOutput Target(GraphWriter writer) => writer.Choose(writer.Get(Riding), RidingSize, writer.Get(Wanted));
 
-        // Everyone leaves at their own size. The app stops this graph soon after and may finish the change itself, so the ball stands straight from here on.
+        // Everyone leaves at their own size, seated or not. It is asked for in the leaving event itself: the app stops this graph soon after, and what the
+        // settings hold by then goes along into the next world.
         static void Leave(GraphWriter writer)
         {
             var leaves = writer.Add(new OnUserLeaving());
             // Off the train for its size only: the seat lets go of its player when the world does.
-            writer.InOrder(leaves.trigger, writer.Set(Leaving, true), writer.Set(Wanted, OwnSize), writer.Set(Riding, false), writer.Set(Rests, false));
-
-            var isChanging = writer.When(writer.Both(writer.Get(Leaving), writer.Not(IsOwn(writer, Size))));
-            writer.Flow(writer.Add(new Update()).trigger, isChanging.enter);
-            writer.Flow(writer.Add(new LateUpdate()).trigger, isChanging.enter);
-            var isOnlyOne = writer.When(writer.IsSame(writer.Get(BallsFound), 1f));
-            writer.Flow(LookForBall(writer, isChanging.ifTrue), isOnlyOne.enter);
-            writer.InOrder(isOnlyOne.ifTrue, HoldBall(writer));
+            var asked = writer.InOrder(leaves.trigger, writer.Set(Leaving, true), writer.Set(Wanted, OwnSize), writer.Set(Riding, false), writer.Set(Next, OwnSize), Ask(writer));
+            Finish(writer, asked, "leaving the world");
         }
-
-        static SetMember HoldBall(GraphWriter writer) =>
-            writer.Write(typeof(Rigidbody), "rotation", writer.Get(BallBody), Quaternion.identity);
 
         static void HearButton(GraphWriter writer)
         {
@@ -177,13 +164,12 @@ namespace TestField.Building
             SoundGraphs.Play(writer, pressed, Sound, WorldSound.ButtonPress.Name, WorldSound.ButtonPress.Volume);
         }
 
-        // When a player's size changes, the SDK takes their walking ball's rotation for straight ahead, so the ball is held straight while it does.
         static void Resize(GraphWriter writer, ControlOutput from)
         {
             var headedFor = writer.Choose(writer.IsSame(writer.Get(Step), 0f), writer.Get(Size), writer.Get(Next));
             var differs = writer.When(writer.Not(writer.IsSame(Target(writer), headedFor)));
             writer.Flow(from, differs.enter);
-            writer.InOrder(differs.ifTrue, writer.Set(Next, Target(writer)), writer.Set(Step, 1f), writer.Set(FramesLost, 0f), writer.Set(LookAtSeatsAt, 0f));
+            writer.InOrder(differs.ifTrue, writer.Set(Next, Target(writer)), writer.Set(Step, Begins), writer.Set(FramesLost, 0f), writer.Set(LookAtSeatsAt, 0f));
 
             var changing = writer.When(writer.IsMore(writer.Get(Step), 0.5f));
             writer.Flow(differs.ifFalse, changing.enter);
@@ -191,16 +177,18 @@ namespace TestField.Building
             writer.Flow(LookForBall(writer, changing.ifTrue), isOnlyOne.enter);
 
             // The SDK drops a size it is asked for while it is still setting the player up, so it is asked until it answers.
-            var due = writer.When(writer.IsSame(writer.Call(typeof(Mathf), "Repeat", new[] { typeof(float), typeof(float) }, null, writer.Get(Step), AsksAgainAfter).result, ChangeOnStep));
-            writer.Flow(writer.InOrder(isOnlyOne.ifTrue, writer.Set(Step, writer.Plus(writer.Get(Step), 1f)), writer.Set(FramesLost, 0f), writer.Set(Sits, false),
-                HoldBall(writer)), due.enter);
+            var due = writer.When(IsTurnOf(writer, Step, AsksOnStep));
+            writer.Flow(writer.InOrder(isOnlyOne.ifTrue, writer.Set(Step, writer.Plus(writer.Get(Step), 1f)), writer.Set(FramesLost, 0f), writer.Set(Sits, false)), due.enter);
             writer.InOrder(due.ifTrue, Ask(writer));
             var isAsBig = writer.IsMore(SameSize, writer.Maths("Abs", writer.Subtract(writer.Over(BallSize(writer), writer.Get(Next)), 1f)));
-            var isDone = writer.When(writer.Both(writer.IsMore(writer.Get(Step), HeldUntilStep), isAsBig));
+            var isDone = writer.When(isAsBig);
             writer.Flow(due.ifFalse, isDone.enter);
-            Finish(writer, isDone.ifTrue, "walking ball held straight");
+            Finish(writer, isDone.ifTrue, "measured on the walking ball");
             ResizeWithoutBall(writer, isOnlyOne.ifFalse);
         }
+
+        static ValueOutput IsTurnOf(GraphWriter writer, string count, float turn) =>
+            writer.IsSame(writer.Call(typeof(Mathf), "Repeat", new[] { typeof(float), typeof(float) }, null, writer.Get(count), AsksAgainAfter).result, turn);
 
         // In any seat but the train's the size waits until its player gets up or leaves the world.
         static void ResizeWithoutBall(GraphWriter writer, ControlOutput from)
@@ -222,18 +210,17 @@ namespace TestField.Building
             writer.Flow(looks.ifFalse, isLost.enter);
             var tooLong = writer.When(writer.IsMore(writer.Get(FramesLost), FramesLostAtMost));
             writer.Flow(writer.InOrder(isLost.ifTrue, writer.Set(FramesLost, writer.Plus(writer.Get(FramesLost), 1f))), tooLong.enter);
-            Finish(writer, writer.InOrder(tooLong.ifTrue, Ask(writer)), "no single walking ball was found, so walking may be off");
+            var due = writer.When(IsTurnOf(writer, FramesLost, AsksOnFrameLost));
+            writer.Flow(tooLong.ifFalse, due.enter);
+            writer.InOrder(due.ifTrue, Ask(writer));
+            Finish(writer, writer.InOrder(tooLong.ifTrue, Ask(writer)), "not measured, as no single walking ball was found");
         }
 
-        static SetPlayerScale Ask(GraphWriter writer)
-        {
-            var ask = writer.Add(new SetPlayerScale());
-            writer.Feed(writer.Get(Next), ask.scale);
-            return ask;
-        }
+        // The app ignores the Set Player Scale node and the page's SetPlayerScale.
+        static SetMember Ask(GraphWriter writer) => writer.Write(typeof(BSSettings), "PlayerScale", writer.Get(Settings), writer.Get(Next));
 
         static void Finish(GraphWriter writer, ControlOutput from, string how) =>
-            writer.InOrder(from, writer.Set(Size, writer.Get(Next)), writer.Set(Step, 0f), writer.Set(Straightens, false),
+            writer.InOrder(from, writer.Set(Size, writer.Get(Next)), writer.Set(Step, 0f),
                 writer.Call(typeof(Debug), "Log", new[] { typeof(object) }, null, writer.Reading("Player size: ", writer.Times(writer.Get(Size), 100f), "%, " + how)));
 
         static ValueOutput BallSize(GraphWriter writer) =>
@@ -251,16 +238,8 @@ namespace TestField.Building
             var moves = writer.Add(new NullCheck());
             writer.Feed(writer.Read(typeof(Collider), "attachedRigidbody", part.currentItem), moves.input);
             writer.Flow(isNamed.ifTrue, moves.enter);
-            writer.InOrder(moves.ifNotNull, writer.Set(BallsFound, writer.Plus(writer.Get(BallsFound), 1f)), writer.Set(Ball, part.currentItem),
-                writer.Set(BallBody, writer.Read(typeof(Collider), "attachedRigidbody", part.currentItem)), writer.Set(KnowsBall, true));
-
-            // Seated on the train or on their way out: the ball remembered from before they sat.
-            var looked = writer.Add(new Sequence { outputCount = 2 });
-            writer.Flow(part.exit, looked.enter);
-            var isSeated = writer.When(writer.Both(writer.IsSame(writer.Get(BallsFound), 0f), writer.Both(writer.Get(KnowsBall), writer.Either(writer.Get(Riding), writer.Get(Leaving)))));
-            writer.Flow(looked.multiOutputs[0], isSeated.enter);
-            writer.InOrder(writer.WhenThere(isSeated.ifTrue, writer.Get(BallBody)), writer.Set(BallsFound, 1f));
-            return looked.multiOutputs[1];
+            writer.InOrder(moves.ifNotNull, writer.Set(BallsFound, writer.Plus(writer.Get(BallsFound), 1f)), writer.Set(Ball, part.currentItem));
+            return part.exit;
         }
 
         static void ShowButton(GraphWriter writer)

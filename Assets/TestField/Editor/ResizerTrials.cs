@@ -30,13 +30,13 @@ namespace TestField.Building
         static GameObject Panel => Player.Get<GameObject>("panel");
         static string Told => Panel.activeInHierarchy ? $"button shown, \"{Panel.GetComponentsInChildren<TMPro.TMP_Text>().First(words => words.name == "Line").text}\"" : "no button";
 
-        // `parts`: swap, swaps (needs a second player), steps, feet, button, wall, roof, cart, train, pool, openings, askew, leaveOnTrain, leaveInCart, leaveStanding (these three load another page, so they come last).
+        // `parts`: swap, swaps (needs a second player), steps, feet, button, wall, roof, cart, train, pool, openings, arrive, leaveOnTrain, leaveInCart, leaveStanding (these three load another page, so they come last).
         public static void Start(string file, params string[] parts)
         {
             var path = DoorwayTrials.Prepare(file);
             var trials = new Dictionary<string, Func<string, string, IEnumerator>>
             {
-                ["swap"] = SwapOnce, ["swaps"] = SwapsAfterTheOther, ["steps"] = Steps, ["feet"] = AtFeet, ["button"] = PressButton, ["wall"] = BesideAWall, ["roof"] = UnderARoof, ["cart"] = InTheCart, ["train"] = OnTheTrain, ["pool"] = InThePool, ["openings"] = ThroughOpenings, ["askew"] = ArrivesAskew, ["leaveOnTrain"] = LeavesOnTheTrain, ["leaveInCart"] = LeavesInTheCart, ["leaveStanding"] = LeavesStanding, 
+                ["swap"] = SwapOnce, ["swaps"] = SwapsAfterTheOther, ["steps"] = Steps, ["feet"] = AtFeet, ["button"] = PressButton, ["wall"] = BesideAWall, ["roof"] = UnderARoof, ["cart"] = InTheCart, ["train"] = OnTheTrain, ["pool"] = InThePool, ["openings"] = ThroughOpenings, ["arrive"] = ArrivesResized, ["leaveOnTrain"] = LeavesOnTheTrain, ["leaveInCart"] = LeavesInTheCart, ["leaveStanding"] = LeavesStanding, 
             };
             DoorwayTrials.Run(path, parts.Select(part => Flat(trials[part](path, file))).GetEnumerator());
         }
@@ -271,8 +271,9 @@ namespace TestField.Building
             }
         }
 
+        // The editor's player (SDK 4.0.50) may walk askew after a size change and the app's doesn't, so the way is written down and only the app can judge it.
         static IEnumerator Walk(string path, float size) =>
-            WalkEachWay(size, (isStraight, words) => Say(path, isStraight, $"walking at {size} | {words}"));
+            WalkEachWay(size, (_, words) => File.AppendAllText(path, $"  walking at {size} | {words}\n"));
 
         internal static IEnumerator WalkEachWay(float size, Action<bool, string> tell)
         {
@@ -294,34 +295,19 @@ namespace TestField.Building
             tell(isStraight, string.Join(", ", off));
         }
 
-        // Stands in for whoever comes from a world that changed their size without holding the ball: walks askew first, then the arrival's own repair runs.
-        static IEnumerator ArrivesAskew(string path, string file)
+        // Stands in for whoever comes from a world that sent them on at another size, before this world's graph has started.
+        static IEnumerator ArrivesResized(string path, string file)
         {
-            const int triesAtMost = 5;
-            yield return Until(() => IsAsBig(1f) && !Player.Get<bool>(PlayerSize.Straightens));
-            var isAskew = false;
-            yield return ThingSizeTrials.Without(new[] { PlayerSize.Root }, MakeAskew());
-            Say(path, isAskew, "arrival made askew by a size change without the ball held");
-            if (!isAskew) yield break;
-            Player.Set(PlayerSize.Straightens, true);
-            Player.Set(PlayerSize.Rests, false);
-            yield return Until(() => IsAsBig(1f) && !Player.Get<bool>(PlayerSize.Straightens));
-            yield return Settle;
-            Say(path, IsAsBig(1f) && !Player.Get<bool>(PlayerSize.Straightens), $"arrival's repair | size {Size}, ball {BallSize():0.000}");
-            yield return Walk(path, 1f);
-
-            IEnumerator MakeAskew()
+            foreach (var size in new[] { PlayerSize.Smallest, PlayerSize.Largest })
             {
-                for (var tries = 0; tries < triesAtMost && !isAskew; tries++)
-                {
-                    yield return ThingSizeTrials.BySdk(PlayerSize.StraighteningSize);
-                    yield return ThingSizeTrials.BySdk(1f);
-                    yield return WalkEachWay(1f, (isStraight, words) =>
-                    {
-                        isAskew = !isStraight;
-                        File.AppendAllText(path, $"  before the repair | {words}\n");
-                    });
-                }
+                yield return Until(() => IsAsBig(1f));
+                yield return ThingSizeTrials.Without(new[] { PlayerSize.Root }, ThingSizeTrials.BySdk(size));
+                var arrived = BallSize();
+                Player.Set(PlayerSize.Step, 1f);
+                Player.Set(PlayerSize.Rests, false);
+                yield return Until(() => IsAsBig(1f));
+                yield return Settle;
+                Say(path, Mathf.Abs(arrived / size - 1f) < SameSize && Measures(1f) && Player.Get<bool>(PlayerSize.Rests), $"arrived at {size} | ball {arrived:0.000}, then size {Size}, ball {BallSize():0.000}, {Told}");
             }
         }
 
@@ -355,7 +341,7 @@ namespace TestField.Building
 
         static IEnumerator LeavesEachWay(string path, string how, float before, float leavesAt, Func<IEnumerator> sits)
         {
-            yield return Until(() => IsAsBig(1f) && !Player.Get<bool>(PlayerSize.Straightens));
+            yield return Until(() => IsAsBig(1f));
             PlaySteps.Teleport(Hall, Vector3.forward);
             yield return Settle;
             yield return Become(before);
@@ -370,35 +356,33 @@ namespace TestField.Building
 
         static bool Measures(float size) => Mathf.Abs(BallSize() / size - 1f) < SameSize && Mathf.Abs(BSScene.Instance().settings.PlayerScale / size - 1f) < SameSize;
 
-        // Stands in for a real trip in the app's own order, with the ball turned first: the leaving event, a short grace, every graph stopped with the size reset, then the SDK's own page load with fresh settings.
+        // Stands in for a real trip in the app's own order: the leaving event, a short grace, every graph stopped with the size reset, then the SDK's own page load with fresh settings.
         static IEnumerator IntoAnotherWorld(string path, string how)
         {
-            const float graceSeconds = 0.2f, turnedBy = 50f;
+            const float graceSeconds = 0.2f;
             var scene = BSScene.Instance();
-            var ball = BSFlexaPlayer.Instance.Ball;
             var left = scene.settings;
-            ball.rotation = Quaternion.Euler(0f, turnedBy, 0f);
             EventBus.Trigger("OnUserLeaving", new CustomEventArgs("", new object[] { "switch", true, 0 }));
             var began = Time.frameCount;
             yield return graceSeconds;
             var frames = Time.frameCount - began;
             var machines = UnityEngine.Object.FindObjectsByType<ScriptMachine>(FindObjectsSortMode.None).Where(machine => machine.enabled).ToArray();
             foreach (var machine in machines) machine.enabled = false;
-            var (asked, turn) = (left.PlayerScale, ball.rotation.eulerAngles.y);
+            var asked = left.PlayerScale;
             left.PlayerScale = 1f;
             for (var frame = 0; frame < FramesPressed; frame++) yield return 0f;
             scene.OnLoad("leaving trial");
             yield return Until(() => scene.settings != left);
             yield return Settle;
-            Say(path, scene.settings != left && Measures(1f), $"{how}, the next world | size {scene.settings.PlayerScale}, ball {BallSize():0.000}; as the graphs stopped after {frames} frames: asked {asked}, ball turned {turn:0} degrees");
+            Say(path, scene.settings != left && Measures(1f), $"{how}, the next world | size {scene.settings.PlayerScale}, ball {BallSize():0.000}; as the graphs stopped after {frames} frames: asked {asked}, the component holds {PlayerSize.SceneSettings().PlayerScale}");
             yield return SeatGoes();
             PlaySteps.Teleport(Hall, Vector3.forward);
             yield return Settle;
-            yield return WalkEachWay(1f, (isStraight, words) => Say(path, isStraight, $"{how}, walking in the next world | {words}"));
+            yield return Walk(path, 1f);
             foreach (var (name, value) in new[] { (PlayerSize.Wanted, 1f), (PlayerSize.Size, 1f), (PlayerSize.Step, 0f) }) Player.Set(name, value);
-            foreach (var (name, value) in new[] { (PlayerSize.Leaving, false), (PlayerSize.Riding, false), (PlayerSize.Straightens, true), (PlayerSize.Rests, false) }) Player.Set(name, value);
+            foreach (var (name, value) in new[] { (PlayerSize.Leaving, false), (PlayerSize.Riding, false), (PlayerSize.Rests, false) }) Player.Set(name, value);
             foreach (var machine in machines.Where(machine => machine != null)) machine.enabled = true;
-            yield return Until(() => IsAsBig(1f) && !Player.Get<bool>(PlayerSize.Straightens));
+            yield return Until(() => IsAsBig(1f));
             yield return Settle;
         }
 

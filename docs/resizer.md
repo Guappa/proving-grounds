@@ -10,7 +10,7 @@ the arrival hall and works in the editor; what it does in the app and in a heads
 | Headset | Trigger | B, whichever hand holds the gun. The left stick's press too while the left hand holds it, for who plays with that hand alone |
 | PC | Left click | 4, passed on by the page (`page/src/gunSwap.ts`) |
 
-- Each hit doubles or halves: 0.25, 0.5, 1, 2, 4. The SDK allows no more and no less (Set Player Scale, SDK 4.0.50).
+- Each hit doubles or halves: 0.25, 0.5, 1, 2, 4. The SDK allows no more and no less (Player Scale on Scene Settings, SDK 4.0.50).
 - A shot at the floor by one's own feet resizes oneself.
 - A shot at a loose thing or an empty vehicle resizes that. What changes and what doesn't is under Things.
 - BACK TO NORMAL SIZE shows only to a player who isn't their own size: at the foot of the view on a screen, ahead and below the eyes in a
@@ -23,12 +23,14 @@ the arrival hall and works in the editor; what it does in the app and in a heads
   own copy changes their size, as no one can change anyone else's.
 - `PlayerSize.cs`, an object of its own: the only graph that sets this player's size, also for the toy train. The train says that its
   player rides and has the last word until they get off; then they are as big as the gun left them.
-- A size change takes the walking ball's rotation for straight ahead, so the ball is held straight for every change. The ball can't be found while its player sits, so the graph looks it up on arrival and remembers it. In any
-  seat but the train's a player changes once they get up or leave the world.
-- On arrival every player goes to half size and back with the ball held, as whoever comes from another world may walk askew. It takes a moment
-  and nothing has to be pressed.
-- On leaving, the graph takes its player to their own size at once, from the train and any other seat too, and holds the ball straight until
-  the app stops it. Nobody takes a size along into the next world.
+- The size is written to `Player Scale` on the scene's one Scene Settings component, `Voice reach` in the meeting hall. The app ignores the Set
+  Player Scale node and the page's `SetPlayerScale` from build 523 on (1 January 2027). A second component would write its own voice and jump
+  values over the first one's. After `Build Meeting Hall Furniture` run `Tools > Test Field > Experiments > Fit Player Size`, which finds it again.
+- The graph reads how big the player is from their walking ball, which grows with them. In any seat but the train's a player changes once they get
+  up or leave the world.
+- On arrival every player is asked for their own size, as another world may send them here small or large.
+- What Scene Settings hold when the app stops the graphs goes along into the next world. So the leaving event itself writes the player's own size,
+  seated or not.
 - The SDK keeps a player small until there is room for them, and the line under the button says so.
 - What a player holds, guns included, keeps its own size whatever size the player has, for the holder as for everyone else. To a player a
   quarter of their size a gun is therefore as big as it looks beside them.
@@ -36,7 +38,7 @@ the arrival hall and works in the editor; what it does in the app and in a heads
   train or press the button there. None of the world's graphs takes part. The thing keeps its size and can be picked up again.
 - Swimming goes by the player's size too (`Swimming.cs`): the SDK scales a player's gravity with their size, so full-size pushes would hold
   a small swimmer up in the air. A player four times their size wades, as the pool is too shallow for them.
-- The graph rests while its player is their own size and it knows their ball: one comparison a frame.
+- The graph rests while its player is their own size: one comparison a frame.
 
 ## Things
 
@@ -78,7 +80,8 @@ Whether the `noroom` answer comes within 0.55 s between players far apart. The e
 tried in the app, as can everything in a headset: the button ahead of the eyes, both grips and the hand on a gun at a quarter and at four
 times. The Latchkey's doorways at a quarter and at four times are not tried.
 
-## Known fault
+## Only in the editor
 
-Walking forward right after growing from a quarter to half size goes about 4 degrees off, in most tries in Play mode. The other three
-directions and every other change stay within 1.1 degrees. 0.7.1 does it too. The cause is unknown.
+SDK 4.0.50's own player in Play mode takes the walking ball's rotation for straight ahead at every size change, so walking there goes further off
+with each one. The app did the same before build 523 and walks straight since. `ResizerTrials` writes the angles
+down and doesn't judge them.
