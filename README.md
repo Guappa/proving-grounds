@@ -52,10 +52,8 @@ their place under the same names. The stun gun's two sounds in `Assets/TestField
 ## What differs from the live world
 
 - The sounds, as above.
-- The signs wear a plain mark of two chevrons in place of Altspace's logo.
 - The stun gun has a model of its own.
 - Bakery, a paid pack, is left out, with its components in the scene. Unity's own baker can bake the world again.
-- The wall light behind the mark on the north wall is missing until the world is baked again.
 
 ## What you may do with it
 
@@ -64,6 +62,7 @@ their place under the same names. The stun gun's two sounds in `Assets/TestField
   of this project. Not to be sold or put in packs: `LICENSE-ASSETS.md`.
 - **Water and ice**: these belong to [AltPlay](https://github.com/Ladypoly/AltPlay) and are here with its developer's yes, also where our own ice and water shaders build on
   its code. Ask there before using them elsewhere.
+- **Altspace's logo** belongs to Altspace and is here with their permission. It isn't covered by these licences.
 - `CREDITS.md` lists everything made by others.
 
-Found a fault? Open an issue. This project isn't made or endorsed by Altspace or SideQuest.
+Found a fault? Open an issue. Guappa makes this project, not Altspace or SideQuest.

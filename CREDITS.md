@@ -12,6 +12,7 @@ What others made, and the terms it comes with.
 | TextMesh Pro's shaders and settings | `Assets/TextMesh Pro` | Unity | Unity Companion License |
 | Liberation Sans | `Assets/TextMesh Pro/Fonts` | Red Hat | SIL Open Font License, beside the font |
 | Fire-V-Player, the lecture hall's video screen | loaded by `Assets/WebRoot/index.html`, not in this repository | Fire | its maker's own |
+| The Altspace logo | `docs/brand`, the signs, the boat, the cart and the frost gun | Altspace | Altspace's own, used with their permission |
 | Creator SDK | downloaded by Unity | SideQuest | its own |
 | AltspaceVR-Kit | downloaded by Unity and npm | [its contributors](https://github.com/Guappa/AltspaceVR-Kit) | MIT |
 
