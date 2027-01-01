@@ -101,6 +101,10 @@ Captures/
 /Assets/Editor.meta
 /Assets/Settings/BakeryProjectSettings.asset*
 
+# Unity makes this folder again on every computer.
+/Assets/Unity.VisualScripting.Generated/
+/Assets/Unity.VisualScripting.Generated.meta
+
 # The page's build tools; package-lock.json pins them
 page/node_modules/
 page/.check/

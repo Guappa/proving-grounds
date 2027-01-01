@@ -27,9 +27,11 @@ The world shows its baked light as it is. You don't need Bakery.
 The scene isn't tied to any world, so nothing you do here reaches the live Proving Grounds.
 
 1. Make a world on [altvr.app](https://altvr.app). A new world starts private.
-2. In Unity, open the SDK's Builder, sign in, choose your world and build and upload to it. The SDK's
+2. In Unity, open the SDK's Builder and sign in. **It picks a world for you as soon as you are signed in: the first in your list.** Check that
+   the World dropdown shows the new world you just made before you press anything, or the upload replaces another world of yours.
+3. Build and upload. The SDK's
    [Builder guide](https://github.com/SideQuestVR/BanterSDK/blob/main/Docs/building-in-unity/builder.md) shows each step.
-3. Join your world in the app.
+4. Join your world in the app.
 
 After changing the script in `page/src`, run `npm run build` in `page/` before you upload. `npm run check` runs its checks.
 
